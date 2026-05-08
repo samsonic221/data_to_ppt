@@ -77,7 +77,7 @@ def add_stacked_portfolio_chart(slide, df, x, y, cx, cy):
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.BOTTOM
     chart.legend.include_in_layout = False
-    chart.legend.font.size = Pt(7)
+    chart.legend.font.size = Pt(9)
 
     # Data Labels (inside stacks)
     plot = chart.plots[0]
@@ -86,6 +86,7 @@ def add_stacked_portfolio_chart(slide, df, x, y, cx, cy):
     data_labels = plot.data_labels
     data_labels.number_format = '0'
     data_labels.position = XL_LABEL_POSITION.CENTER
+    data_labels.font.size = Pt(10)
 
     # Format Axis
     category_axis = chart.category_axis
@@ -127,6 +128,6 @@ for idx, df in enumerate(chart_datasets):
 # -----------------------------
 # 8. Save PPT
 # -----------------------------
-prs.save("stacked_4charts_f.pptx")
+prs.save("stacked_4charts_f3.pptx")
 
-print("PowerPoint created: stacked_4charts_f.pptx")
+print("PowerPoint created: stacked_4charts_f3.pptx")
