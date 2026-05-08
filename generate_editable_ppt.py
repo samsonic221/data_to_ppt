@@ -50,6 +50,12 @@ slide = prs.slides.add_slide(slide_layout)
 # Title
 title = slide.shapes.title
 title.text = "Portfolio Mix Over Time"
+# Push title further upward and keep a compact height.
+title.left = Inches(0.5)
+title.top = Inches(0.02)
+title.width = Inches(9.0)
+title.height = Inches(0.6)
+title.text_frame.paragraphs[0].font.size = Pt(30)
 
 # -----------------------------
 # 3. Helper: add stacked portfolio chart
@@ -71,6 +77,7 @@ def add_stacked_portfolio_chart(slide, df, x, y, cx, cy):
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.BOTTOM
     chart.legend.include_in_layout = False
+    chart.legend.font.size = Pt(7)
 
     # Data Labels (inside stacks)
     plot = chart.plots[0]
@@ -95,11 +102,11 @@ def add_stacked_portfolio_chart(slide, df, x, y, cx, cy):
 # -----------------------------
 # Layout: 2x2 grid with safe margins inside slide bounds.
 left_margin = Inches(0.30)
-top_margin = Inches(1.40)
+top_margin = Inches(0.80)
 col_gap = Inches(0.30)
-row_gap = Inches(0.60) #0.2
-chart_w = Inches(4.40) #4.20
-chart_h = Inches(2.80) #2.35
+row_gap = Inches(0.30)
+chart_w = Inches(4.25)
+chart_h = Inches(2.85)
 
 x_positions = [left_margin, left_margin + chart_w + col_gap]
 y_positions = [top_margin, top_margin + chart_h + row_gap]
@@ -120,6 +127,6 @@ for idx, df in enumerate(chart_datasets):
 # -----------------------------
 # 8. Save PPT
 # -----------------------------
-prs.save("stacked_4charts_c.pptx")
+prs.save("stacked_4charts_f.pptx")
 
-print("PowerPoint created: stacked_4charts_c.pptx")
+print("PowerPoint created: stacked_4charts_f.pptx")
